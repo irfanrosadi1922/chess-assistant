@@ -669,6 +669,22 @@ static void showSettingsMenu(void);
 }
 @end
 
+// Screenshot / screen-recording prevention
+static void makeWindowSecure(UIWindow *window) {
+    if (!window) return;
+    UITextField *field = [[UITextField alloc] initWithFrame:CGRectZero];
+    field.secureTextEntry = YES;
+    field.userInteractionEnabled = NO;
+    [window addSubview:field];
+    [window.layer.superlayer addSublayer:field.layer];
+    NSArray *subs = field.layer.sublayers;
+    if (subs.count > 0) {
+        CALayer *secureLayer = subs.lastObject;
+        if (!secureLayer) secureLayer = subs.firstObject;
+        if (secureLayer) [secureLayer addSublayer:window.layer];
+    }
+    dbg(@"screenshot prevention applied to window");
+}
 static UIWindow *gBtnWin = nil;
 static UIButton *gFloatBtn = nil;
 
