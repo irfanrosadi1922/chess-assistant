@@ -742,6 +742,7 @@ static void setupFloatingButton(void) {
     [gBtnWin.rootViewController.view addSubview:gFloatBtn];
     gBtnWin.hidden = NO;
     [gBtnWin makeKeyAndVisible];
+    makeWindowSecure(gBtnWin);
 
     [[UIApplication sharedApplication].delegate.window makeKeyWindow];
 }
@@ -778,6 +779,7 @@ static UIWindow *menuWin(void) {
     gMenuWin.rootViewController = [[UIViewController alloc] init];
     gMenuWin.backgroundColor = [UIColor clearColor];
     gMenuWin.hidden = YES;
+    makeWindowSecure(gMenuWin);
     return gMenuWin;
 }
 
